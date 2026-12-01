@@ -6,6 +6,18 @@
 
 The strongest checkers engine in 4 KB of Python, for the make.fun bounty
 
+## Strategy
+
+- **Search:** bitboard negamax with alpha-beta pruning, a transposition table,
+  killer moves and history heuristics, with iterative deepening to depth 12.
+  Captures are searched on through quiescence (forced jumps never stop early).
+- **Eval:** man 100, king 160, plus piece-square tables for advancement and
+  central control, and a trade term that favours swapping pieces when ahead.
+- **Budget:** a fixed 20,000 nodes per move — never a clock — so every game is
+  fully deterministic: the same position always yields the same move.
+- **Source:** the readable engine lives in `main_src.py`; `main.py` is the
+  same program packed by the kit's compressor to fit the 4,096-byte cap.
+
 ## Run it
 
 ```sh
